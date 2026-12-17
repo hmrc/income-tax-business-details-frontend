@@ -26,7 +26,6 @@ import play.api.http.Status.{BAD_GATEWAY, FORBIDDEN, NOT_FOUND, OK, SERVICE_UNAV
 import uk.gov.hmrc.http.client.HttpClientV2
 import uk.gov.hmrc.http.{HeaderCarrier, HttpResponse, StringContextOps}
 
-import java.time.LocalDate
 import javax.inject.{Inject, Singleton}
 import scala.concurrent.{ExecutionContext, Future}
 
@@ -38,10 +37,6 @@ class ObligationsConnector @Inject()(val http: HttpClientV2,
 
   def getOpenObligationsUrl(nino: String): String = {
     s"${appConfig.incomeTaxObligationsService}/income-tax-obligations/$nino/open-obligations"
-  }
-
-  def getAllObligationsDateRangeUrl(fromDate: LocalDate, toDate: LocalDate, nino: String): String = {
-    s"${appConfig.incomeTaxObligationsService}/income-tax-obligations/$nino/obligations/from/$fromDate/to/$toDate"
   }
 
   def isErrorLevelStatus(status: Int): Boolean =
