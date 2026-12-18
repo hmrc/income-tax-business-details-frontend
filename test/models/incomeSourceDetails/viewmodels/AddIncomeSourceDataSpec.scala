@@ -16,8 +16,10 @@
 
 package models.incomeSourceDetails.viewmodels
 
-import models.incomeSourceDetails.{AddIncomeSourceData, Address, Country, SensitiveAddIncomeSourceData}
+import models.incomeSourceDetails.{AddIncomeSourceData, Address, ChooseSoleTraderAddressUserAnswer, Country, SensitiveAddIncomeSourceData}
+import play.api.libs.json.Json
 import testUtils.UnitSpec
+import uk.gov.hmrc.crypto.{Decrypter, Encrypter, SymmetricCryptoFactory}
 
 import java.time.LocalDate
 
@@ -61,6 +63,31 @@ class AddIncomeSourceDataSpec extends UnitSpec{
 
       encrypted shouldBe SensitiveAddIncomeSourceData()
       decrypted shouldBe empty
+    }
+
+    "write to json and read back to the same object" in {
+      implicit val crypto: Encrypter with Decrypter = SymmetricCryptoFactory.aesCrypto("QmFyMTIzNDVCYXIxMjM0NQ==")
+
+      val original = AddIncomeSourceData(
+        businessName = Some("Test Biz"),
+        businessTrade = Some("Consulting"),
+        dateStarted = Some(LocalDate.of(2020, 1, 1)),
+        accountingPeriodStartDate = Some(LocalDate.of(2020, 4, 6)),
+        accountingPeriodEndDate = Some(LocalDate.of(2021, 4, 5)),
+        incomeSourceId = Some("abc-123"),
+        chooseSoleTraderAddress = Some(ChooseSoleTraderAddressUserAnswer(Some("123 Test Street"), Some("Testville"), None, None, Some("AB1 2CD"), Some("GB"), false)),
+        address = Some(Address(Seq("123 Test Street", "Testville"), Some("AB1 2CD"), Some(Country(Some("GB"), Some("United Kingdom"))))),
+        changeReportingFrequency = Some(true),
+        reportingMethodTaxYear1 = Some("Quarterly"),
+        reportingMethodTaxYear2 = Some("Annual"),
+        incomeSourceAdded = Some(true),
+        incomeSourceCreatedJourneyComplete = Some(false),
+        incomeSourceRFJourneyComplete = Some(true)
+      )
+
+      val json = Json.toJson(original.encrypted)
+
+      json.as[SensitiveAddIncomeSourceData].decrypted shouldBe original
     }
   }
 }

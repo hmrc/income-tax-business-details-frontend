@@ -29,6 +29,7 @@ import testConstants.BaseTestConstants.*
 import testConstants.IncomeSourceDetailsTestConstants.*
 import testUtils.{TestSupport, UnitSpec}
 import org.scalatest.matchers.should.Matchers
+import play.api.libs.json.Json
 
 import java.time.LocalDate
 
@@ -328,5 +329,13 @@ class IncomeSourceDetailsModelSpec extends UnitSpec with Matchers with MockDateS
     }
   }
 
+  "quarterTypeElection" should {
+    "be written to and read from json for a business" in {
+      Json.toJson(businessWithLatency2).as[BusinessDetailsModel] shouldBe businessWithLatency2
+    }
+    "be written to and read from json for a property" in {
+      Json.toJson(foreignPropertyDetails).as[PropertyDetailsModel] shouldBe foreignPropertyDetails
+    }
+  }
 
 }

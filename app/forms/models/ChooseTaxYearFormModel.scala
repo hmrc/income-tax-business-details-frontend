@@ -16,12 +16,6 @@
 
 package forms.models
 
-import play.api.libs.json.{Json, OFormat}
-
 case class ChooseTaxYearFormModel(currentTaxYear: Option[Boolean], nextTaxYear: Option[Boolean]) {
   val chooseTaxYear = "choose-tax-year"
-}
-
-object ChooseTaxYearFormModel {
-  implicit val chooseTaxYear: OFormat[ChooseTaxYearFormModel] = Json.format[ChooseTaxYearFormModel]
 }

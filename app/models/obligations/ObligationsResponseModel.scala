@@ -27,7 +27,3 @@ object ObligationsModel {
 }
 
 case class ObligationsErrorModel(code: Int, message: String) extends ObligationsResponseModel
-
-object ObligationsErrorModel {
-  implicit val format: Format[ObligationsErrorModel] = Json.format[ObligationsErrorModel]
-}
